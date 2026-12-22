@@ -1,0 +1,8 @@
+{
+  "description": "A fashion store with separate backend admin where customer orders appear in admin and admin product updates appear in store.",
+  "entry": "client/dist/index.html",
+  "name": "Atelier Store Live",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "atelier-store-live"
+}

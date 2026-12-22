@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-sans: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+  --bg: #faf6ef;
+  --surface: #fffdf8;
+  --text: #2a1e16;
+  --dim: #6f5f52;
+  --border: rgba(59, 42, 32, 0.16);
+  --accent: #3b2a20;
+  --on-accent: #fffdf8;
+  --peach: #f0dccb;
+  --sand: #f6eee1;
+  --sage: #6e7d5e;
+  --sage-tint: #e4e8d9;
+  --peri: #7e8cc0;
+  --radius: 999px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--sand);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+h1, h2, h3 { letter-spacing: -0.03em; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+
+/* Announcement marquee */
+@keyframes mq { to { transform: translateX(-50%); } }
+.marquee-track { animation: mq 30s linear infinite; will-change: transform; }
+.marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+
+/* Reveal on scroll: content is never hidden waiting for JS — the rise
+   animation plays when a section enters the viewport. */
+.reveal.in { animation: riseIn 0.7s var(--ease) both; }
+
+/* Hero */
+@keyframes riseIn { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+.rise { animation: riseIn 0.75s var(--ease) both; }
+@keyframes heroDrift { from { transform: scale(1) translate(0, 0); } to { transform: scale(1.07) translate(-1.4%, -2%); } }
+.hero-media { animation: heroDrift 18s ease-in-out infinite alternate; }
+
+/* Layers */
+@keyframes layerIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes drawerIn { from { transform: translateX(100%); } to { transform: none; } }
+@keyframes drawerLeftIn { from { transform: translateX(-100%); } to { transform: none; } }
+@keyframes sheetIn { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes megaIn { from { opacity: 0; transform: translateY(-12px); } to { opacity: 1; transform: none; } }
+@keyframes toastIn { from { opacity: 0; transform: translate(-50%, 14px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@keyframes badgePop { 0% { transform: scale(0.4); } 55% { transform: scale(1.45); } 100% { transform: scale(1); } }
+@keyframes dotPulse { 0% { box-shadow: 0 0 0 0 rgba(255,253,248,0.55); } 100% { box-shadow: 0 0 0 14px rgba(255,253,248,0); } }
+.anim-layer { animation: layerIn 0.38s var(--ease) both; }
+.anim-drawer { animation: drawerIn 0.42s var(--ease) both; }
+.anim-drawer-left { animation: drawerLeftIn 0.42s var(--ease) both; }
+.anim-sheet { animation: sheetIn 0.42s var(--ease) both; }
+.anim-fade { animation: fadeIn 0.3s ease both; }
+.anim-mega { animation: megaIn 0.3s var(--ease) both; }
+.anim-toast { animation: toastIn 0.35s var(--ease) both; }
+.badge-pop { animation: badgePop 0.32s var(--ease); }
+.look-dot { animation: dotPulse 1.8s ease-out infinite; }
+
+/* Buttons sitewide: full pill, text only, never arrows. Fill sweep on hover. */
+.btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 52px; padding: 0 30px; border-radius: 999px;
+  background: var(--surface); color: var(--text);
+  font-size: 14px; font-weight: 600; white-space: nowrap;
+  transition: color 0.2s var(--ease), transform 0.15s var(--ease), border-color 0.2s;
+}
+.btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--accent); transform: translateY(101%);
+  transition: transform 0.28s var(--ease);
+}
+.btn:hover { color: var(--surface); }
+.btn:hover::before { transform: translateY(0); }
+.btn:active { transform: scale(0.97); }
+.btn-dark { background: var(--accent); color: var(--surface); }
+.btn-dark::before { background: var(--peach); }
+.btn-dark:hover { color: var(--accent); }
+.btn-ghost { background: transparent; border: 1px solid var(--border); }
+.btn:disabled { opacity: 0.35; }
+.btn:disabled::before { display: none; }
+.btn-sm { min-height: 42px; padding: 0 20px; font-size: 13px; }
+
+/* Checkout is the soft-cornered place; its buttons are full pill too. */
+.co-card { background: var(--surface); border: 1px solid var(--border); border-radius: 24px; padding: 22px; }
+.co-input {
+  width: 100%; min-height: 52px; padding: 0 16px; border-radius: 16px;
+  border: 1px solid var(--border); background: var(--bg); color: var(--text);
+  font-size: 16px; outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+.co-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,42,32,0.12); }
+.co-input.invalid { border-color: #b3261e; }
+.btn-soft { border-radius: 999px; }
+
+/* Admin inputs: quiet, sharp */
+.adm-input {
+  width: 100%; min-height: 44px; padding: 0 12px; border-radius: 0;
+  border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font-size: 15px; outline: none;
+}
+.adm-input:focus { border-color: var(--accent); }
+textarea.adm-input { padding: 10px 12px; min-height: 84px; }
+select.adm-input { appearance: auto; }
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track, .hero-media, .look-dot, .reveal.in { animation: none; }
+  html { scroll-behavior: auto; }
+}
+
+/* Phone tap targets: at least 32px tall. */
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  /* Every button is a full pill unless a utility says otherwise
+     (image tiles stay square). */
+  button, [role="button"] {
+    border-radius: 999px;
+  }
+}
